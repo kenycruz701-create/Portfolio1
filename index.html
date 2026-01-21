@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio – trop cool</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="#" class="logo">Mon Logo</a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="intro" aria-labelledby="intro-titre">
+      <div class="container">
+        <h1 id="intro-titre">Bonjour, je suis Keny Cruz</h1>
+        <p>Designer / Développeur  passionné par [la programmation en HTML et en CSS].</p>
+      </div>
+    </section>
+
+    <section id="apropos" aria-labelledby="apropos-titre" class="container">
+      <h2 id="apropos-titre">À propos</h2>
+      <p>J'adore l'informatique car c'est ma passion.</p>
+    </section>
+
+    <section id="projets" aria-labelledby="projets-titre" class="container">
+      <h2 id="projets-titre">Projets</h2>
+
+      <ul class="projets-grid">
+        <li class="projet">
+          <article aria-label="Projet A">
+            <figure>
+              <img src="bg.jpg" alt="Vignette du projet A" />
+              <figcaption>Projet A — Description brève</figcaption>
+            </figure>
+            <h3>Projet A</h3>
+            <p>Courte description, technologies utilisées.</p>
+            <a href="#" aria-label="Voir le projet A">Voir le projet</a>
+          </article>
+        </li>
+
+        <li class="projet">
+          <article aria-label="Projet B">
+            <figure>
+              <img src="projet-b.png" alt="Vignette du projet B" />
+              <figcaption>Projet B — Description brève</figcaption>
+            </figure>
+            <h3>Projet B</h3>
+            <p>Courte description, technologies utilisées.</p>
+            <a href="#" aria-label="Voir le projet B">Voir le projet</a>
+          </article>
+        </li>
+
+        <!-- Ajouter d'autres projets selon besoin -->
+      </ul>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-titre" class="container">
+      <h2 id="contact-titre">Contact</h2>
+      <form action="/envoyer" method="post" novalidate>
+        <div>
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit">Envoyer</button>
+      </form>
+    </section>
+  </main>
+
+  <aside aria-label="Informations complémentaires">
+    <!-- contenu secondaire optionnel -->
+  </aside>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Keny-Cruz. Tous droits réservés.</p>
+      <p>Suivez-moi sur
+        <a href="#" aria-label="instagram">instagram</a>, 
+        <a href="#" aria-label="facebook">facebook</a>.
+      </p>
+    </div>
+  </footer>
+  <audio autoplay loop>
+  <source src="omah_lay_woman_official_music_video_mp3_1014.mp3" type="audio/mpeg">
+</audio>
+  <style>
+    :root {
+  --bg: #0b1020;
+  --surface: #141b2a;
+  --text: #e8eaf6;
+  --muted: #a5b4fc;
+  --primary: #7c3aed;
+  --accent: #22d3ee;
+  --radius: 14px;
+  --shadow: 0 10px 25px rgba(0,0,0,.25);
+  --glow: 0 0 0 rgba(124,58,237,0);
+  --speed: 800ms;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system;
+  background: radial-gradient(1200px circle at 20% -10%, rgba(124,58,237,.25), transparent 40%),
+              radial-gradient(900px circle at 100% 0%, rgba(34,211,238,.20), transparent 40%),
+              var(--bg);
+  color: var(--text);
+}
+.container { width: min(1100px, 90%); margin: 0 auto; padding: 0 0; }
+
+
+/* Apparition lors du chargement / scroll - intro par slide et fade */
+@keyframes slideInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-6px); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); filter: saturate(1); }
+  50%     { transform: scale(1.04); filter: saturate(1.2); }
+}
+@keyframes tilt {
+  0% { transform: rotateX(0) rotateY(0); }
+  25% { transform: rotateX(6deg) rotateY(-6deg); }
+  50% { transform: rotateX(-6deg) rotateY(6deg); }
+  75% { transform: rotateX(6deg) rotateY(-6deg); }
+  100% { transform: rotateX(0) rotateY(0); }
+}
+@keyframes glow {
+  0% { box-shadow: var(--shadow); }
+  50%{ box-shadow: 0 0 0 rgba(0,0,0,0); }
+  100%{ box-shadow: var(--shadow); }
+}
+@keyframes hueShift {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* Respect for reduced motion setting */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(20,26,42,.92);
+  backdrop-filter: saturate(1.2) blur(6px);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  animation: slideInUp var(--speed) var(--ease);
+}
+header .container {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0;
+}
+.logo {
+  color: #fff; text-decoration: none; font-weight: 700;
+  letter-spacing: .5px;
+  padding: 8px 12px; border-radius: 999px;
+  background: linear-gradient(135deg, rgba(124,58,237,.9), rgba(34,211,238,.9));
+  color: white;
+  box-shadow: 0 8px 20px rgba(124,58,237,.4);
+  display: inline-block;
+  transform-origin: left center;
+  animation: hueShift 8s linear infinite;
+}
+nav ul { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0; }
+nav a {
+  color: var(--text);
+  text-decoration: none; padding: 8px 12px; border-radius: 8px;
+  transition: transform .4s var(--ease), background .3s var(--ease);
+}
+nav a:hover { transform: translateY(-2px) scale(1.03); background: rgba(255,255,255,.05); }
+
+
+section {
+  padding: 72px 0;
+}
+.section-title {
+  font-size: clamp(1.4rem, 2.5vw + 1rem, 2.2rem);
+  margin: 0 0 16px;
+  position: relative;
+}
+.section-title::after {
+  content: "";
+  display: block; height: 4px; width: 60px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 4px;
+  margin-top: 10px;
+  animation: glow 2s ease-in-out infinite;
+}
+.container > h2 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+#intro {
+  padding-top: 120px;
+}
+#intro-titre {
+  font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+  line-height: 1.08;
+  margin: 0 0 12px;
+  letter-spacing: .5px;
+  animation: slideInUp 1s var(--ease);
+}
+#intro p { font-size: 1.05rem; opacity: .95; }
+
+/* À propos et Projets: subtle tilt et float */
+#apropos, #projets {
+  animation: slideInUp 0.9s var(--ease);
+}
+.projets-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px; list-style: none; padding: 0; margin: 0;
+}
+.projet article {
+  background: rgba(20,26,42,.9);
+  border-radius: var(--radius);
+  padding: 14px; overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow);
+  transition: transform .5s var(--ease);
+  transform-origin: center;
+  animation: float 4s ease-in-out infinite;
+}
+.projet article:hover { transform: translateY(-6px) rotate(-0.5deg); }
+.projet figure { margin: 0; padding: 0; }
+.projet img {
+  width: 100%; height: 150px; object-fit: cover; border-radius: 12px;
+  transition: transform .5s var(--ease);
+}
+.projet article:hover img { transform: scale(1.04); }
+.projet figcaption { font-size: .85rem; color: #d1d5db; margin-top: 6px; }
+
+/* Bouton lien voir le projet */
+.projet a {
+  display: inline-block; margin-top: 8px;
+  padding: 8px 12px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary), #5b4dff);
+  color: white; text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 6px 14px rgba(124,58,237,.5);
+}
+.projet a:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(124,58,237,.6); }
+
+
+form {
+  display: grid; gap: 14px; max-width: 640px;
+}
+form div { display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 12px; }
+label { font-weight: 600; color: #cbd5e1; }
+input, textarea {
+  width: 100%; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.04);
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+input:focus, textarea:focus {
+  border-color: rgba(124,58,237,.9);
+  box-shadow: 0 0 0 4px rgba(124,58,237,.25);
+  transform: translateY(-1px);
+}
+button[type="submit"] {
+  justify-self: start;
+  padding: 12px 18px; border: none; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), #3b82f6);
+  color: white; cursor: pointer;
+  box-shadow: 0 6px 14px rgba(34,211,238,.4);
+  transition: transform .2s ease;
+}
+button[type="submit"]:hover { transform: translateY(-1px) scale(1.02); }
+
+
+footer {
+  padding: 32px 0; border-top: 1px solid rgba(255,255,255,.08);
+  background: rgba(8,12,28,.9);
+  color: #cbd5e1;
+}
+footer .container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+footer a { color: #93c5fd; text-decoration: none; }
+@media (max-width: 700px) {
+  nav ul { gap: 8px; }
+  form div { grid-template-columns: 1fr; }
+  #intro { padding-top: 60px; }
+}
+
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+body.theme-light {
+  --bg: #f7f7fb;
+  --surface: #fff;
+  --text: #111827;
+  --muted: #4b5563;
+}
+body.theme-dark  {
+  --bg: #080c1c;
+  --surface: #141a2a;
+  --text: #f7f7fb;
+  --muted: #93c5fd;
+}
+
+  </style>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal-on-scroll').forEach(el => obs.observe(el));
+});
+</script>
+
+</body>
+</html>
